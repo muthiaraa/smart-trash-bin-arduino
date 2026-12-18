@@ -5,8 +5,6 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);   
 Servo tutupServo;
 
-ini untuk kodenya untuk wiringnya akan aku kirimkan
-
 // ===== PIN =====
 const int trigLuar  = 11;   // HC1, deteksi tangan/sampah
 const int echoLuar  = 12;
