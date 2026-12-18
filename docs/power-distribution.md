@@ -29,6 +29,6 @@ The following components share a common ground:
 ## 4. Important Notes
 
 - Arduino Uno remains the main controller.
-- ESP32 DevKit is used as an additional 5V power source for the servo.
+- ESP32 DevKit 5V pin supplies additional 5V power to the servo through its USB power input.
 - The servo supply must provide sufficient current.
 - All connected devices must share a common ground for reliable signal communication.
