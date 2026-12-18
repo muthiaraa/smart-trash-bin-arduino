@@ -86,6 +86,8 @@ The four stages describe the intended operating sequence. The current Arduino im
 - Buzzer produces alternating tones.
 - LCD displays the full-bin warning.
 
+When the bin is full, the lid remains closed even if an object is detected because the `bukaSaatPenuh` configuration is set to `false`.
+
 ### Sensor Error Condition
 
 - Green LED turns off.
@@ -95,14 +97,12 @@ The four stages describe the intended operating sequence. The current Arduino im
 
 ## 7. LCD Standby
 
-The LCD backlight turns off after 15 seconds without relevant system activity.
+The LCD backlight turns off after 15 seconds without relevant activity. Object detection, full-bin status, and sensor-error conditions can reset the activity timer.
 
-Sensor monitoring continues while the LCD backlight is off.
-
-The backlight turns on again when relevant system activity is detected.
+Sensor monitoring continues while the LCD backlight is off. The backlight turns on again when the activity timer is reset.
 
 ## 8. Continuous Operation
 
-After completing an operation, the system returns to sensor monitoring and repeats the process.
+After completing the lid operation, the system resumes sensor monitoring.
 
-The system continues monitoring object proximity and waste fill level until the power supply is disconnected.
+The system continuously checks object proximity, waste fill level, and sensor conditions while powered on. Some operations use blocking delays during sensor reading and lid movement.
