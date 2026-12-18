@@ -4,9 +4,10 @@ This document describes the power supply configuration of the Smart Trash Bin pr
 
 ## 1. Power Sources
 
-- Arduino Uno receives power through its USB connection.
-- ESP32 DevKit receives power through its USB connection.
-- The ESP32 DevKit 5V pin supplies additional power to the SG90 servo motor.
+- Arduino Uno is powered through its USB connection.
+- ESP32 DevKit is powered through its USB connection.
+- The ESP32 DevKit 5V pin provides a 5V connection for the SG90 servo motor.
+- The Arduino Uno, ESP32 DevKit, and servo share a common ground (GND).
 
 ## 2. Servo Power Connection
 
