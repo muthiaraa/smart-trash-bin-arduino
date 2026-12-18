@@ -1,5 +1,5 @@
 # Pin Configuration
-
+         +
 This document describes the pin assignments of the Smart Trash Bin system using Arduino Uno.
 
 ## 1. Ultrasonic Sensor 1 (Object Detection)
@@ -44,6 +44,8 @@ The LCD displays the system status, fill percentage, and opening count.
 | SCL | A5 |
 | VCC | 5V |
 | GND | GND |
+  
+I2C Address: 0x27
 
 ## 5. LED Indicators
 
@@ -61,7 +63,7 @@ The LCD displays the system status, fill percentage, and opening count.
 
 ## 7. Notes
 
-- Arduino Uno acts as the main controller.
-- ESP32 DevKit provides an additional 5V supply for the servo motor.
-- Arduino Uno, ESP32 DevKit, servo, and LED circuit share a common ground.
-- Ensure that the power supply can provide sufficient current for the servo motor.
+- Arduino Uno acts as the main controller of the system.
+- ESP32 DevKit provides a 5V power supply connection for the SG90 servo motor through its USB power input.
+- Arduino Uno, ESP32 DevKit, both ultrasonic sensors, servo, LCD, buzzer, and LED circuit share a common ground.
+- Ensure that the 5V power supply can provide sufficient current for the servo motor.
