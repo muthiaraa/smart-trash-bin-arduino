@@ -32,6 +32,8 @@ Arduino Uno ATmega328P performs the following operations:
 - Checks full-bin and sensor-error conditions.
 - Controls the servo, LCD, LEDs, and buzzer based on the detected conditions.
 
+The HC2 sensor error condition is determined by a failure counter that reaches 10. However, certain zero-distance readings may reuse the last valid measurement instead of immediately increasing the error counter.
+
 The program uses conditional control logic to manage system operation. It also uses `millis()` for LCD standby and LED blinking intervals, while some operations use blocking delays.
 
 ### 2.3 Output
@@ -53,7 +55,19 @@ The servo positions are configured as follows:
 - 0°: Lid closed.
 - 180°: Lid open.
 
-## 4. System Operating Conditions
+## 4. System Configuration
+
+| Parameter | Value |
+|---|---|
+| Object Detection Range | 2–8 cm |
+| Required Consecutive Readings | 2 readings |
+| Bin Reference Height | 14.5 cm |
+| Full Threshold | 5 cm remaining space |
+| Lid Open Duration | 5 seconds |
+| LCD Standby Duration | 15 seconds |
+| HC2 Error Threshold | 10 failed readings |
+
+## 5. System Operating Conditions
 
 The system operates under three main conditions:
 
@@ -63,7 +77,9 @@ The system operates under three main conditions:
 
 When a valid object is detected and the bin is not full, the servo opens the lid automatically.
 
-## 5. Microcontroller Implementation
+When the bin is full, the lid remains closed even if an object is detected. This behavior is controlled by the `bukaSaatPenuh` configuration, which is set to `false`.
+
+## 6. Microcontroller Implementation
 
 | Feature | Implementation |
 |---|---|
@@ -73,9 +89,10 @@ When a valid object is detected and the bin is not full, the servo opens the lid
 | Sensor Processing | Median filtering and distance validation |
 | UART | Serial Monitor output at 9600 baud |
 | I2C | Communication with the LCD |
+| Buzzer Control | `tone()` and `noTone()` for audio notifications |
 | Control Logic | Conditional logic for system operating conditions |
 
-## 6. System Limitations
+## 7. System Limitations
 
 - Sensor readings depend on sensor placement and waste surface conditions.
 - Some operations use blocking delays.
