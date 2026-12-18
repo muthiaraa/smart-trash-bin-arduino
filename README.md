@@ -80,9 +80,9 @@ The system integrates an Arduino Uno, servo motor, LCD, LEDs, and buzzer.
 
 ## 🔋 Power Supply
 
-The ESP32 DevKit provides an additional 5V supply for the SG90 servo motor. The servo control signal is connected to Arduino Uno pin D6.
+The ESP32 DevKit provides a 5V connection for the SG90 servo motor. The servo control signal is connected to Arduino Uno pin D6.
 
-The Arduino Uno, ESP32 DevKit, servo, and LED circuit share a common ground.
+The Arduino Uno, ESP32 DevKit, servo, and LED circuit share a common ground. Since the ESP32 DevKit is powered through USB, servo power stability depends on the available current.
 
 ## 📸 Project Documentation
 
@@ -90,11 +90,11 @@ The Arduino Uno, ESP32 DevKit, servo, and LED circuit share a common ground.
 
 **Lid Closed**
 
-![Smart Trash Bin - Lid Closed](images/prototype/lid-closed.jpg)
+![Smart Trash Bin - Lid Closed](images/prototype/lid-closed.jpeg)
 
 **Lid Open**
 
-![Smart Trash Bin - Lid Open](images/prototype/lid-open.jpg)
+![Smart Trash Bin - Lid Open](images/prototype/lid-open.jpeg)
 
 ## 🧪 Testing and Evaluation
 
@@ -107,7 +107,7 @@ Testing includes:
 - Full-bin and sensor-error indicators.
 - LCD standby functionality.
 
-Actual test results will be documented based on hardware observations.
+Detailed testing procedures and actual test results are documented in [Testing Results](docs/testing-results.md).
 
 ## ⚠️ Limitations
 
